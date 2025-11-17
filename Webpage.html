@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <!-- 1. Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 2. Set custom font (Inter) -->
+    <style>
+        html {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    </style>
+</head>
+<!-- 3. Body with gradient background -->
+<body class="bg-gradient-to-br from-purple-100 via-pink-100 to-white min-h-screen py-12 px-4">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- Top navigation block -->
+        <div class="bg-white p-4 rounded-lg shadow-md text-center text-lg font-semibold text-purple-700 mb-6">
+            Modern Registration Form
+        </div>
+
+        <!-- Main form container -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-purple-600 to-pink-500 p-6">
+                <h1 class="text-center text-3xl font-bold text-white">
+                    Student Registration Form
+                </h1>
+            </div>
+
+            <!-- Form -->
+            <form action="/submit-form" method="POST" class="p-8 md:p-10 space-y-6">
+
+                <!-- Row 1: First Name & Last Name -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="fname" class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                        <input type="text" id="fname" name="first_name" placeholder="Enter first name" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="lname" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                        <input type="text" id="lname" name="last_name" placeholder="Enter last name" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+                </div>
+
+                <!-- Row 2: Date of Birth -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
+                    <div class="grid grid-cols-3 gap-4">
+                        <select name="dob_day" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <option value="">Day</option>
+                            <!-- Populate days 1-31 -->
+                            <script>
+                                for(let i = 1; i <= 31; i++) {
+                                    document.write(`<option value="${i}">${i}</option>`);
+                                }
+                            </script>
+                        </select>
+                        <select name="dob_month" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <option value="">Month</option>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                        <select name="dob_year" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <option value="">Year</option>
+                            <!-- Populate years -->
+                            <script>
+                                const currentYear = new Date().getFullYear();
+                                for(let i = currentYear; i >= currentYear - 100; i--) {
+                                    document.write(`<option value="${i}">${i}</option>`);
+                                }
+                            </script>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 3: Email & Mobile -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email ID</label>
+                        <input type="email" id="email" name="email" placeholder="Enter email address" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="mobile" class="block text-sm font-medium text-gray-700 mb-1">Mobile Number</label>
+                        <input type="tel" id="mobile" name="mobile" placeholder="Enter 10-digit mobile number" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+                </div>
+
+                <!-- Row 4: Gender -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+                    <div class="flex items-center space-x-6">
+                        <div class="flex items-center">
+                            <input type="radio" id="male" name="gender" value="male" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300">
+                            <label for="male" class="ml-2 block text-sm text-gray-900">Male</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="radio" id="female" name="gender" value="female" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300">
+                            <label for="female" class="ml-2 block text-sm text-gray-900">Female</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 5: Address -->
+                <div>
+                    <label for="address" class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                    <textarea id="address" name="address" rows="3" placeholder="Enter your full address" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"></textarea>
+                </div>
+
+                <!-- Row 6: City, PIN, State -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label for="city" class="block text-sm font-medium text-gray-700 mb-1">City</label>
+                        <input type="text" id="city" name="city" placeholder="Enter city" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="pincode" class="block text-sm font-medium text-gray-700 mb-1">PIN Code</label>
+                        <input type="text" id="pincode" name="pincode" placeholder="Enter 6-digit PIN code" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="state" class="block text-sm font-medium text-gray-700 mb-1">State</label>
+                        <input type="text" id="state" name="state" placeholder="Enter state" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+                </div>
+
+                <!-- Row 7: Country -->
+                <div>
+                    <label for="country" class="block text-sm font-medium text-gray-700 mb-1">Country</label>
+                    <select id="country" name="country" class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        <option value="">Select country</option>
+                        <option value="india">India</option>
+                        <option value="usa">USA</option>
+                        <option value="uk">UK</option>
+                        <option value="australia">Australia</option>
+                        <option value="canada">Canada</option>
+                    </select>
+                </div>
+
+                <!-- Row 8: Hobbies -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Hobbies</label>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="hobby_drawing" name="hobbies" value="drawing" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded">
+                            <label for="hobby_drawing" class="ml-2 block text-sm text-gray-900">Drawing</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="hobby_singing" name="hobbies" value="singing" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded">
+                            <label for="hobby_singing" class="ml-2 block text-sm text-gray-900">Singing</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="hobby_dancing" name="hobbies" value="dancing" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded">
+                            <label for="hobby_dancing" class="ml-2 block text-sm text-gray-900">Dancing</lqbel>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="hobby_sketching" name="hobbies" value="sketching" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded">
+                            <label for="hobby_sketching" class="ml-2 block text-sm text-gray-900">Sketching</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="hobby_others" name="hobbies" value="others" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded">
+                            <label for="hobby_others" class="ml-2 block text-sm text-gray-900">Others</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 9: Qualification -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Qualification</label>
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[600px]">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sr. No.</th>
+                                    <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Examination</th>
+                                    <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Board</th>
+                                    <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Percentage</th>
+                                    <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Year of Passing</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <!-- Row 1 -->
+                                <tr>
+                                    <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-500">1</td>
+                                    <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-900">Class X</td>
+                                    <td class="px-3 py-2"><input type="text" name="board_x" class="w-full px-2 py-1 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-purple-500"></td>
+                                    <td class="px-3 py-2"><input type="text" name="perc_x" class="w-full px-2 py-1 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-purple-500"></td>
+                                    <td class="px-3 py-2"><input type="text" name="year_x" class="w-full px-2 py-1 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-purple-500"></td>
+                                </tr>
+                                <!-- Row 2 -->
+                                <tr>
+                                    <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-500">2</td>
+                                    <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-900">Class XII</td>
+                                    <td class="px-3 py-2"><input type="text" name="board_xii" class="w-full px-2 py-1 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-purple-500"></td>
+                                    <td class="px-3 py-2"><input type="text" name="perc_xii" class="w-full px-2 py-1 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-purple-500"></td>
+                                    <td class="px-3 py-2"><input type="text" name="year_xii" class="w-full px-2 py-1 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-purple-500"></td>
+                                </tr>
+                                <!-- Row 3 -->
+                                <tr>
+                                    <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-500">3</td>
+                                    <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-900">Graduation</td>
+                                    <td class="px-3 py-2"><input type="text" name="board_grad" class="w-full px-2 py-1 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-purple-500"></td>
+                                    <td class="px-3 py-2"><input type="text" name="perc_grad" class="w-full px-2 py-1 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-purple-500"></td>
+                                    <td class="px-3 py-2"><input type="text" name="year_grad" class="w-full px-2 py-1 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-purple-500"></td>
+                                </tr>
+                                <!-- Row 4 -->
+                                <tr>
+                                    <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-500">4</td>
+                                    <td class="px-3 py-2 whitespace-nowrap text-sm text-gray-900">Masters</td>
+                                    <td class="px-3 py-2"><input type="text" name="board_master" class="w-full px-2 py-1 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-purple-500"></td>
+                                    <td classS="px-3 py-2"><input type="text" name="perc_master" class="w-full px-2 py-1 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-purple-500"></td>
+                                    <td class="px-3 py-2"><input type="text" name="year_master" class="w-full px-2 py-1 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-purple-500"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Row 10: Courses Applied For -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Courses Applied For</label>
+                    <div class="flex flex-wrap gap-x-6 gap-y-2">
+                        <div class="flex items-center">
+                            <input type="radio" id="bca" name="course" value="bca" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300">
+                            <label for="bca" class="ml-2 block text-sm text-gray-900">BCA</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="radio" id="bcom" name="course" value="bcom" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300">
+                            <label for="bcom" class="ml-2 block text-sm text-gray-900">B.Com</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="radio" id="bsc" name="course" value="bsc" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300">
+                            <label for="bsc" class="ml-2 block text-sm text-gray-900">B.Sc</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="radio" id="ba" name="course" value="ba" class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300">
+                            <label for="ba" class="ml-2 block text-sm text-gray-900">B.A</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 11: Buttons -->
+                <div class="flex justify-end space-x-4 pt-4">
+                    <input type="reset" value="Reset" class="px-6 py-2 bg-gray-200 text-gray-800 font-semibold rounded-lg shadow-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-75 cursor-pointer">
+                    <input type="submit" value="Submit" class="px-6 py-2 bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold rounded-lg shadow-md hover:from-purple-700 hover:to-pink-600 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-75 cursor-pointer">
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Bottom navigation block -->
+        <div class="bg-white p-4 rounded-lg shadow-md text-center text-lg font-semibold text-teal-700 mt-6">
+            Professional Registration Form
+        </div>
+
+    </div>
+
+</body>
+</html>
